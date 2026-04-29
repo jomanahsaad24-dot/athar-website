@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>أثر</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI';
+    background: #f5f7fa;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #0A66C2, #22C55E);
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+header button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    background: white;
+    color: #0A66C2;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Sections */
+.section {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    width: 250px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* Smart Matching */
+.match-box {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    display: inline-block;
+}
+
+button.main {
+    background: #0A66C2;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>منصة أثر</h1>
+    <p>نربطك بالفرص التطوعية المناسبة بذكاء</p>
+    <button>ابدأ الآن</button>
+</header>
+
+<div class="section">
+    <h2>كيف يعمل أثر؟</h2>
+    <p>اختر اهتماماتك → نحلل بياناتك → نرشح لك الفرص الأنسب</p>
+</div>
+
+<div class="section">
+    <h2>فرص مميزة</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>تنظيم فعالية</h3>
+            <p>5 ساعات</p>
+        </div>
+
+        <div class="card">
+            <h3>حملة بيئية</h3>
+            <p>8 ساعات</p>
+        </div>
+
+        <div class="card">
+            <h3>مبادرة تعليمية</h3>
+            <p>6 ساعات</p>
+        </div>
+
+    </div>
+</div>
+
+<div class="section">
+    <h2>المطابقة الذكية</h2>
+
+    <div class="match-box">
+        <select id="interest">
+            <option>اختر اهتمامك</option>
+            <option value="event">فعاليات</option>
+            <option value="env">بيئة</option>
+        </select>
+
+        <br><br>
+
+        <button class="main" onclick="match()">عرض الفرص</button>
+
+        <p id="result"></p>
+    </div>
+</div>
+
+<script>
+function match() {
+    let val = document.getElementById("interest").value;
+    let res = document.getElementById("result");
+
+    if(val === "event"){
+        res.innerHTML = "ننصحك بفعاليات 🎉";
+    } else if(val === "env"){
+        res.innerHTML = "ننصحك بمبادرات بيئية 🌱";
+    } else {
+        res.innerHTML = "اختر اهتمامك";
+    }
+}
+</script>
+
+</body>
+</html>
